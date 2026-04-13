@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.javafx_project1.controller.MainController">
+    <top>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #f0f0f0; -fx-padding: 10;">
+                <Label text="Employee Management System" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="Export to CSV" onAction="#handleExportToCSV" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #e0e0e0; -fx-padding: 5;">
+                <Label text="Group Rating:" style="-fx-font-weight: bold;"/>
+                <Label fx:id="groupRatingLabel" text="Select a group to see ratings"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <Label text="Employee Groups" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="groupTableView" prefHeight="350" prefWidth="400">
+                <columns>
+                    <TableColumn fx:id="groupNameColumn" text="Group Name" prefWidth="150"/>
+                    <TableColumn fx:id="fillPercentageColumn" text="Fill %" prefWidth="80"/>
+                    <TableColumn fx:id="rateCountColumn" text="Rates" prefWidth="70"/>
+                    <TableColumn fx:id="avgRateColumn" text="Avg Rate" prefWidth="100"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10">
+                <Button text="Add Group" onAction="#handleAddGroup"/>
+                <Button text="Modify Group" onAction="#handleModifyGroup"/>
+                <Button text="Delete Group" onAction="#handleDeleteGroup"/>
+            </HBox>
+            <HBox spacing="10">
+                <Button text="Sort by Fill %" onAction="#handleSortGroups"/>
+                <Button text="Add Rate" onAction="#handleAddRate" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Employees" style="-fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Search:" />
+                <TextField fx:id="searchField" promptText="Search by name" onAction="#handleSearch"/>
+            </HBox>
+            <TableView fx:id="employeeTableView" prefHeight="350">
+                <columns>
+                    <TableColumn fx:id="firstNameColumn" text="First Name" prefWidth="100"/>
+                    <TableColumn fx:id="lastNameColumn" text="Last Name" prefWidth="100"/>
+                    <TableColumn fx:id="conditionColumn" text="Status" prefWidth="100"/>
+                    <TableColumn fx:id="birthYearColumn" text="Birth Year" prefWidth="80"/>
+                    <TableColumn fx:id="salaryColumn" text="Salary" prefWidth="80"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10">
+                <Button text="Add Employee" onAction="#handleAddEmployee"/>
+                <Button text="Modify Employee" onAction="#handleModifyEmployee"/>
+                <Button text="Delete Employee" onAction="#handleDeleteEmployee"/>
+                <Button text="Sort by Name" onAction="#handleSortByName"/>
+                <Button text="Sort by Salary" onAction="#handleSortBySalary"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="statusComboBox" promptText="Change Status" />
+                <Button text="Update Status" onAction="#handleUpdateStatus"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
